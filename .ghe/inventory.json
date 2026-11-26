@@ -1,6 +1,6 @@
 {
   "version": "2",
-  "cliVersion": "3.3.0",
+  "cliVersion": "3.5.0",
   "features": {
     "features/phoenix_saga_actor.feature": {
       "checksum": "e99d23a008d267df5fe2b24495ef9491c0b438c8594479fb42c5f0035070c6e9",
@@ -213,9 +213,9 @@
     {
       "filePath": "lib/transactional_system_elixir_phoenix/runtime/schema.ex",
       "type": "test",
-      "checksum": "cff4db76b9bb5617f79407736c0a89d79fc53276867620f4f56bd5ca09f87c81",
+      "checksum": "3a301c4f2e5c1e5caa4c6eb62bb65cff1ed25ef80338cdbbf349d5e8be528319",
       "feature": "features/phoenix_saga_actor.feature",
-      "generatedAt": "2026-10-25T05:31:07.615Z"
+      "generatedAt": "2026-11-26T12:42:45.454Z"
     },
     {
       "filePath": "lib/transactional_system_elixir_phoenix/runtime/telemetry.ex",
