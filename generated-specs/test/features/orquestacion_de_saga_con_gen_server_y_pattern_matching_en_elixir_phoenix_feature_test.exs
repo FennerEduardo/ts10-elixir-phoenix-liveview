@@ -10,18 +10,19 @@ defmodule TransactionalSystemElixirPhoenix.Features.OrquestacionDeSagaConGenServ
   @feature Path.expand("../../features/phoenix_saga_actor.feature", __DIR__)
   @external_resource @feature
 
-  # {keyword, regex, status}: switch a step to :implemented once its clause below asserts real behavior.
+  # {keyword, regex_pattern, status}: switch a step to :implemented once its clause below asserts real behavior.
+  # Stored as strings (compiled at runtime) so Elixir 1.18 / OTP 28 never escapes a Regex struct into bytecode.
   @steps [
-    {"Given", ~r|^que un usuario realiza una acción en Phoenix LiveView enviando `phx-submit="create_order"`$|, :pending},
-    {"When", ~r|^el GenServer de la Saga recibe el comando y ejecuta `Ecto\.Multi\.new\(\)`$|, :pending},
-    {"Then", ~r|^el pedido y el evento Outbox son insertados atómicamente en PostgreSQL$|, :pending},
-    {"Then", ~r|^Phoenix PubSub transmite el evento `\{:order_created, order\}` al proceso de LiveView$|, :pending},
-    {"Then", ~r|^la prueba `mix test` verifica la ejecución sin errores de Pattern Matching o GenServer exit$|, :pending}
+    {"Given", "^que un usuario realiza una acción en Phoenix LiveView enviando `phx-submit=\"create_order\"`$", :pending},
+    {"When", "^el GenServer de la Saga recibe el comando y ejecuta `Ecto\\.Multi\\.new\\(\\)`$", :pending},
+    {"Then", "^el pedido y el evento Outbox son insertados atómicamente en PostgreSQL$", :pending},
+    {"Then", "^Phoenix PubSub transmite el evento `\\{:order_created, order\\}` al proceso de LiveView$", :pending},
+    {"Then", "^la prueba `mix test` verifica la ejecución sin errores de Pattern Matching o GenServer exit$", :pending}
   ]
 
   @scenarios TransactionalSystemElixirPhoenix.Gherkin.scenarios(File.read!(@feature))
 
-  defp definition(keyword, text), do: Enum.find(@steps, fn {kw, re, _} -> kw == keyword and Regex.match?(re, text) end)
+  defp definition(keyword, text), do: Enum.find(@steps, fn {kw, re, _} -> kw == keyword and Regex.match?(Regex.compile!(re), text) end)
 
   test "every step in the feature has a definition" do
     undefined =
@@ -31,7 +32,7 @@ defmodule TransactionalSystemElixirPhoenix.Features.OrquestacionDeSagaConGenServ
   end
 
   for {name, steps} <- @scenarios do
-    pending? = Enum.any?(steps, fn {kw, text} -> match?({_, _, :pending}, Enum.find(@steps, fn {k, re, _} -> k == kw and Regex.match?(re, text) end)) end)
+    pending? = Enum.any?(steps, fn {kw, text} -> match?({_, _, :pending}, Enum.find(@steps, fn {k, re, _} -> k == kw and Regex.match?(Regex.compile!(re), text) end)) end)
     if pending?, do: @tag(:skip)
 
     test "Scenario: #{name}" do

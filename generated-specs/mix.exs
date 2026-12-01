@@ -22,7 +22,7 @@ defmodule TransactionalSystemElixirPhoenix.MixProject do
 
   defp deps do
     [
-      {:phoenix, "~> 1.7.14"},
+      {:phoenix, "~> 1.8.0"},
       {:jason, "~> 1.4"},
       {:bandit, "~> 1.5"},
       {:postgrex, "~> 0.19"},

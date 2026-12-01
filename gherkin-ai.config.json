@@ -1,4 +1,5 @@
 {
+  "$schema": "https://unpkg.com/gherkin-ai/schemas/config.schema.json",
   "projectName": "transactional-system-elixir-phoenix",
   "architecture": "monolith",
   "stack": {

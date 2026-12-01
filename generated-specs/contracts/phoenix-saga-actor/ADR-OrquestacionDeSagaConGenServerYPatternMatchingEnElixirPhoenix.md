@@ -9,11 +9,11 @@ Project requiring structured implementation matching Gherkin specification.
 ## Decisions
 - **Architecture Style**: Monolith Architecture (MVC / Monolithic) (monolith)
 - **Primary Backend Language**: elixir
-- **Backend Framework**: phoenix (^10.3.0)
-- **ORM / Persistence**: elixir-orm (@prisma/client@^5.10.0)
-- **Validation**: elixir-val (zod@^3.22.4)
+- **Backend Framework**: phoenix (Elixir 1.18+ (Phoenix ~> 1.8.0))
+- **ORM / Persistence**: elixir-orm (ecto_sql ~> 3.12)
+- **Validation**: elixir-val (ecto-changeset)
 - **Authentication**: jwt-bcrypt (bcrypt cost factor 12, JWT TTL 3600s)
-- **Backend Testing Framework**: elixir-test (jest@^29.7.0, supertest@^6.3.4)
+- **Backend Testing Framework**: elixir-test (exunit (standard library))
 - **Frontend Framework**: phoenix-liveview
 - **Frontend Language**: javascript
 - **Frontend Bundler**: vite
