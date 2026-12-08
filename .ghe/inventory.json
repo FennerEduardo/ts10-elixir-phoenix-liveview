@@ -6,8 +6,8 @@
       "checksum": "e99d23a008d267df5fe2b24495ef9491c0b438c8594479fb42c5f0035070c6e9",
       "contracts": {
         "contracts/phoenix-saga-actor/ADR-OrquestacionDeSagaConGenServerYPatternMatchingEnElixirPhoenix.md": "af87b19944002f9e93f03c8b4e50e395771f68f04dcd4ff9d88a28d9fc6bcd70",
-        "contracts/phoenix-saga-actor/openapi.json": "b693f2a85d618cf383d7ac6644f200004fdfa04894b17139b4c824bdcdbb7520",
-        "openapi.json": "b85e353528ab1263d3eabf9f4f75a9f6eb19e9596be96d5c2f1d553d89364366",
+        "contracts/phoenix-saga-actor/openapi.json": "a74486f633dd06ce4c5c99324714cd4f411f12a2fe9b646028ce0b8c21dd644e",
+        "openapi.json": "9b45e93b59ee1014482ee3785b574f9acffa14f7cc258ee8325b4048bf25c27d",
         "contracts/phoenix-saga-actor/asyncapi.json": "2a6e187968c07b9acc64cd131bb9acd2cd6e31af1006d485c9b48209884c44be",
         "asyncapi.json": "be14316271ee5152f52ca37d8d6bdef54065da6233f61eab0d5d1569b5321321"
       }
@@ -66,9 +66,9 @@
     {
       "filePath": "contracts/phoenix-saga-actor/openapi.json",
       "type": "openapi",
-      "checksum": "b693f2a85d618cf383d7ac6644f200004fdfa04894b17139b4c824bdcdbb7520",
+      "checksum": "a74486f633dd06ce4c5c99324714cd4f411f12a2fe9b646028ce0b8c21dd644e",
       "feature": "features/phoenix_saga_actor.feature",
-      "generatedAt": "2026-11-28T09:47:33.887Z"
+      "generatedAt": "2026-12-08T06:47:25.266Z"
     },
     {
       "filePath": "docker-compose.yml",
@@ -241,9 +241,9 @@
     {
       "filePath": "openapi.json",
       "type": "openapi",
-      "checksum": "b85e353528ab1263d3eabf9f4f75a9f6eb19e9596be96d5c2f1d553d89364366",
+      "checksum": "9b45e93b59ee1014482ee3785b574f9acffa14f7cc258ee8325b4048bf25c27d",
       "feature": "features/phoenix_saga_actor.feature",
-      "generatedAt": "2026-11-28T09:47:33.887Z"
+      "generatedAt": "2026-12-08T06:47:25.266Z"
     },
     {
       "filePath": "prompts/backend-agent.md",
