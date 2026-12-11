@@ -11,7 +11,7 @@ defmodule TransactionalSystemElixirPhoenixWeb.OrquestacionDeSagaConGenServerYPat
     view |> form("#aggregate-form", %{aggregate_id: "agg-1"}) |> render_change()
     html = view |> element("#cmd-process_orquestacion_de_saga_con_gen_server_y_pattern_matching_en_elixir_phoenix") |> render_click()
 
-    assert html =~ "PedidoYEventoOutboxSonInsertadosAtmicamenteEnPostgreSql v1"
+    assert html =~ "ProcessOrquestacionDeSagaConGenServerYPatternMatchingEnElixirPhoenixCompleted v1"
   end
 
   test "disables commands until an aggregate id is entered" do

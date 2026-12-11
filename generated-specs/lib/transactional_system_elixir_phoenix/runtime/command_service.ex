@@ -19,6 +19,11 @@ defmodule TransactionalSystemElixirPhoenix.Runtime.CommandService do
     defexception [:message]
   end
 
+  # 3.8.0 S-05: a command the aggregate does not declare (404 over HTTP).
+  defmodule UnknownCommandError do
+    defexception [:message]
+  end
+
   @doc """
   request: %{tenant_id, aggregate_id, command, payload, idempotency_key, traceparent}.
   Returns %{status: "created" | "replayed" | "in-progress", aggregate_id, event_type, version}.
@@ -50,7 +55,8 @@ defmodule TransactionalSystemElixirPhoenix.Runtime.CommandService do
   end
 
   defp execute(tx, s, req, traceparent) do
-    key = req[:idempotency_key]
+    # 3.8.0 S-07: an Idempotency-Key replays only the same command on the same aggregate.
+    key = if req[:idempotency_key] in [nil, ""], do: nil, else: "#{req.aggregate_type}|#{req.aggregate_id}|#{req.command}|#{req.idempotency_key}"
 
     case claim(tx, s, req.tenant_id, key) do
       {:replay, result} -> result
@@ -83,7 +89,7 @@ defmodule TransactionalSystemElixirPhoenix.Runtime.CommandService do
         [] -> unwrap(module.new(req.aggregate_id))
       end
 
-    handler = Map.get(commands, req.command) || raise(DomainError, "Unknown command #{req.command}")
+    handler = Map.get(commands, req.command) || raise(UnknownCommandError, "Unknown command #{req.command}")
     {updated, event} = unwrap(handler.(aggregate, %{id: req.aggregate_id, payload: req[:payload] || %{}}))
 
     Postgrex.query!(

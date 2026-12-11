@@ -14,7 +14,7 @@ defmodule TransactionalSystemElixirPhoenixWeb.OrquestacionDeSagaConGenServerYPat
 
     def handle(request) do
       send(self(), {:handled, request})
-      %{status: if(request.idempotency_key == "seen", do: "replayed", else: "created"), aggregate_id: request.aggregate_id, event_type: "PedidoYEventoOutboxSonInsertadosAtmicamenteEnPostgreSql", version: 1}
+      %{status: if(request.idempotency_key == "seen", do: "replayed", else: "created"), aggregate_id: request.aggregate_id, event_type: "ProcessOrquestacionDeSagaConGenServerYPatternMatchingEnElixirPhoenixCompleted", version: 1}
     end
   end
 

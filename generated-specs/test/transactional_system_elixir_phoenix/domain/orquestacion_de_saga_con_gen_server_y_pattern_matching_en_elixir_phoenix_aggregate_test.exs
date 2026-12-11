@@ -14,10 +14,10 @@ defmodule TransactionalSystemElixirPhoenix.Domain.OrquestacionDeSagaConGenServer
     assert {:error, _} = OrquestacionDeSagaConGenServerYPatternMatchingEnElixirPhoenixAggregate.new("")
   end
 
-  test "process_orquestacion_de_saga_con_gen_server_y_pattern_matching_en_elixir_phoenix records PedidoYEventoOutboxSonInsertadosAtmicamenteEnPostgreSql and bumps the version" do
+  test "process_orquestacion_de_saga_con_gen_server_y_pattern_matching_en_elixir_phoenix records ProcessOrquestacionDeSagaConGenServerYPatternMatchingEnElixirPhoenixCompleted and bumps the version" do
     {:ok, aggregate} = OrquestacionDeSagaConGenServerYPatternMatchingEnElixirPhoenixAggregate.new("agg-1")
     assert {:ok, updated, event} = OrquestacionDeSagaConGenServerYPatternMatchingEnElixirPhoenixAggregate.process_orquestacion_de_saga_con_gen_server_y_pattern_matching_en_elixir_phoenix(aggregate, %{id: "agg-1"})
-    assert event.type == "PedidoYEventoOutboxSonInsertadosAtmicamenteEnPostgreSql"
+    assert event.type == "ProcessOrquestacionDeSagaConGenServerYPatternMatchingEnElixirPhoenixCompleted"
     assert event.version == 1
     assert updated.version == 1
     assert updated.pending_events == [event]

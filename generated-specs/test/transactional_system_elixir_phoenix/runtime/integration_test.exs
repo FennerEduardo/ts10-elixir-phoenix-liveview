@@ -13,7 +13,7 @@ defmodule TransactionalSystemElixirPhoenix.Runtime.IntegrationTest do
   alias TransactionalSystemElixirPhoenix.Runtime.{Broker, CommandService, InboxConsumer, OutboxRelay, Saga, Schema, Topology}
 
   @command "process_orquestacion_de_saga_con_gen_server_y_pattern_matching_en_elixir_phoenix"
-  @event "PedidoYEventoOutboxSonInsertadosAtmicamenteEnPostgreSql"
+  @event "ProcessOrquestacionDeSagaConGenServerYPatternMatchingEnElixirPhoenixCompleted"
 
   setup_all do
     database_url = System.get_env("DATABASE_URL") || flunk("Integration tests need DATABASE_URL and the broker variables (see docs/RUNTIME-KERNEL.md).")
@@ -77,7 +77,7 @@ defmodule TransactionalSystemElixirPhoenix.Runtime.IntegrationTest do
     assert CommandService.load(conn, schema, "t1", "agg-1").version == 1
     assert count(conn, schema, "ghk_outbox", "aggregate_id = $1", ["agg-1"]) == 1
 
-    assert_raise CommandService.DomainError, ~r/Unknown command/, fn ->
+    assert_raise CommandService.UnknownCommandError, ~r/Unknown command/, fn ->
       CommandService.handle(conn, schema, request("t1", "agg-2", %{command: "no_such_command", idempotency_key: "k-fail"}))
     end
 

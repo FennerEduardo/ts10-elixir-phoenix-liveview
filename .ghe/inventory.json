@@ -1,6 +1,6 @@
 {
   "version": "2",
-  "cliVersion": "3.7.0",
+  "cliVersion": "3.8.0",
   "features": {
     "features/phoenix_saga_actor.feature": {
       "checksum": "e99d23a008d267df5fe2b24495ef9491c0b438c8594479fb42c5f0035070c6e9",
@@ -73,9 +73,9 @@
     {
       "filePath": "docker-compose.yml",
       "type": "config",
-      "checksum": "b8ae58eaa082e3caf8ea7b198b28ce6303f79c447ecd0e097bdcdce15f051a9c",
+      "checksum": "70f00a2fedf94378829715e1bc8f187ea7f5e284d9f6484a209f8923b4ddde76",
       "feature": "features/phoenix_saga_actor.feature",
-      "generatedAt": "2026-12-01T23:27:50.235Z"
+      "generatedAt": "2026-12-11T01:42:40.652Z"
     },
     {
       "filePath": "Dockerfile",
@@ -108,9 +108,9 @@
     {
       "filePath": "lib/transactional_system_elixir_phoenix_web/controllers/orquestacion_de_saga_con_gen_server_y_pattern_matching_en_elixir_phoenix_controller.ex",
       "type": "test",
-      "checksum": "6653a31d1e5f52f701f43ad8f534b4d2cfe7b82748a2c6205a59c9ebc3451099",
+      "checksum": "21130ac3f894a939127e78f3cbb4ed72e6dbcd0d6f1d00897b71d9acebccf36a",
       "feature": "features/phoenix_saga_actor.feature",
-      "generatedAt": "2026-10-25T05:31:07.615Z"
+      "generatedAt": "2026-12-11T01:42:40.652Z"
     },
     {
       "filePath": "lib/transactional_system_elixir_phoenix_web/endpoint.ex",
@@ -157,9 +157,9 @@
     {
       "filePath": "lib/transactional_system_elixir_phoenix/domain/orquestacion_de_saga_con_gen_server_y_pattern_matching_en_elixir_phoenix_aggregate.ex",
       "type": "test",
-      "checksum": "b5f511bf9afa98655c0b6886fa9a838e5b79e6fc59ded303a3c66d11511e65c7",
+      "checksum": "e9084e23ba1c48eebdb88ab7e518aecbb25d8b40130fd5317bee245983591fe6",
       "feature": "features/phoenix_saga_actor.feature",
-      "generatedAt": "2026-10-25T05:31:07.615Z"
+      "generatedAt": "2026-12-11T01:42:40.652Z"
     },
     {
       "filePath": "lib/transactional_system_elixir_phoenix/jwt_tenant.ex",
@@ -185,9 +185,9 @@
     {
       "filePath": "lib/transactional_system_elixir_phoenix/runtime/command_service.ex",
       "type": "test",
-      "checksum": "3cdd043086f1df45d6ca03c59af7850200e83f2b7057bae005803159d46bd8d2",
+      "checksum": "8aaef8a6a50ee2954e30cf8e5421c9c8d3a424dde5137c57dcb5aae598054d9b",
       "feature": "features/phoenix_saga_actor.feature",
-      "generatedAt": "2026-10-25T05:31:07.615Z"
+      "generatedAt": "2026-12-11T01:42:40.652Z"
     },
     {
       "filePath": "lib/transactional_system_elixir_phoenix/runtime/inbox_consumer.ex",
@@ -246,32 +246,18 @@
       "generatedAt": "2026-12-08T06:47:25.266Z"
     },
     {
-      "filePath": "prompts/backend-agent.md",
+      "filePath": "prompts/phoenix-saga-actor/brief.md",
       "type": "prompt",
-      "checksum": "3fe70e8f8193d02ce53a009e59bfb8a7e33d0e5377870cda9272c4a9a1ab6e8b",
+      "checksum": "1557d49245fba2aa7cbc5a39a73c45ddecbf286ccdd86b3ed7ddb02f9d47e51e",
       "feature": "features/phoenix_saga_actor.feature",
-      "generatedAt": "2026-10-25T05:31:07.615Z"
-    },
-    {
-      "filePath": "prompts/domain-agent.md",
-      "type": "prompt",
-      "checksum": "7ceb0123a5f35501205294423c1a3dcd0f4d8694623fced5454a0c18cac647fe",
-      "feature": "features/phoenix_saga_actor.feature",
-      "generatedAt": "2026-10-25T05:31:07.615Z"
-    },
-    {
-      "filePath": "prompts/qa-agent.md",
-      "type": "prompt",
-      "checksum": "6ad79acab7ff8fdf360c1c1fb91efe3965409a4705bf013f77be7224b88eebaa",
-      "feature": "features/phoenix_saga_actor.feature",
-      "generatedAt": "2026-10-25T05:31:07.615Z"
+      "generatedAt": "2026-12-11T01:42:40.652Z"
     },
     {
       "filePath": "seed.sql",
       "type": "fixture",
-      "checksum": "4ced70eb176cc8384c0c05830283136a1133d3b1aa90e08338f286e93a02df70",
+      "checksum": "245f7a264fb48d919efcfe65ac7aaf257cae65639994597b0e8a945da3953eb9",
       "feature": "features/phoenix_saga_actor.feature",
-      "generatedAt": "2026-10-25T05:31:07.615Z"
+      "generatedAt": "2026-12-11T01:42:40.652Z"
     },
     {
       "filePath": "test/features/orquestacion_de_saga_con_gen_server_y_pattern_matching_en_elixir_phoenix_feature_test.exs",
@@ -297,9 +283,9 @@
     {
       "filePath": "test/transactional_system_elixir_phoenix_web/orquestacion_de_saga_con_gen_server_y_pattern_matching_en_elixir_phoenix_controller_test.exs",
       "type": "test",
-      "checksum": "f20423c76466319671eaaa056bfe0ea3a886648827428f3a11d39084cb9e2964",
+      "checksum": "70b604c24295e5179991f6a50a9a9e05dc7c58f9622d944411838f3320b1b658",
       "feature": "features/phoenix_saga_actor.feature",
-      "generatedAt": "2026-10-25T05:31:07.615Z"
+      "generatedAt": "2026-12-11T01:42:40.652Z"
     },
     {
       "filePath": "test/transactional_system_elixir_phoenix_web/orquestacion_de_saga_con_gen_server_y_pattern_matching_en_elixir_phoenix_http_integration_test.exs",
@@ -311,23 +297,23 @@
     {
       "filePath": "test/transactional_system_elixir_phoenix_web/orquestacion_de_saga_con_gen_server_y_pattern_matching_en_elixir_phoenix_live_test.exs",
       "type": "test",
-      "checksum": "475368ed80a6d4213bdabef9bdec9cd30feea6762b1969b72efb25d1195fa477",
+      "checksum": "9112277feab67516632aeddaccbc9c96f50c29b9b1ec08a48f0a2e5e32144f75",
       "feature": "features/phoenix_saga_actor.feature",
-      "generatedAt": "2026-10-25T05:31:07.615Z"
+      "generatedAt": "2026-12-11T01:42:40.652Z"
     },
     {
       "filePath": "test/transactional_system_elixir_phoenix/domain/orquestacion_de_saga_con_gen_server_y_pattern_matching_en_elixir_phoenix_aggregate_test.exs",
       "type": "test",
-      "checksum": "4c118ab4f2a1271da2c01fae0a3aac9dcee230e02fe4c94dc2bda10de29bb25a",
+      "checksum": "0ca2fd2a43c554392b35a4f58136f59c2087424c5654eb5d29f39adfc720923e",
       "feature": "features/phoenix_saga_actor.feature",
-      "generatedAt": "2026-10-25T05:31:07.615Z"
+      "generatedAt": "2026-12-11T01:42:40.652Z"
     },
     {
       "filePath": "test/transactional_system_elixir_phoenix/runtime/integration_test.exs",
       "type": "test",
-      "checksum": "662128be11fd5cb91dda65561eddbeefd7362346c38115ccb81df5a31a93f5ef",
+      "checksum": "23688b2273c41ba75562f4341d7ae2d03241299fe3d6f8ee77c48e179f7ef4fb",
       "feature": "features/phoenix_saga_actor.feature",
-      "generatedAt": "2026-10-25T05:31:07.615Z"
+      "generatedAt": "2026-12-11T01:42:40.652Z"
     }
   ],
   "executions": []

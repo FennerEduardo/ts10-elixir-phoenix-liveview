@@ -5,7 +5,7 @@ defmodule TransactionalSystemElixirPhoenix.Domain.OrquestacionDeSagaConGenServer
   """
 
   @states ~w(PENDING)
-  @event_types ~w(PedidoYEventoOutboxSonInsertadosAtmicamenteEnPostgreSql PhoenixPubSubTransmiteEventoOrdercreatedOrderAlProcesoDeLive OrquestacionDeSagaConGenServerYPatternMatchingEnElixirPhoenixProcessed)
+  @event_types ~w(ProcessOrquestacionDeSagaConGenServerYPatternMatchingEnElixirPhoenixCompleted PedidoYEventoOutboxSonInsertadosAtmicamenteEnPostgreSql PhoenixPubSubTransmiteEventoOrdercreatedOrderAlProcesoDeLive OrquestacionDeSagaConGenServerYPatternMatchingEnElixirPhoenixProcessed)
 
   defstruct id: nil, state: "PENDING", version: 0, pending_events: []
 
@@ -27,7 +27,7 @@ defmodule TransactionalSystemElixirPhoenix.Domain.OrquestacionDeSagaConGenServer
   def restore(id, state, version), do: %__MODULE__{id: id, state: state, version: version}
 
   @spec process_orquestacion_de_saga_con_gen_server_y_pattern_matching_en_elixir_phoenix(t(), map()) :: {:ok, t(), event()} | {:error, String.t()}
-  def process_orquestacion_de_saga_con_gen_server_y_pattern_matching_en_elixir_phoenix(%__MODULE__{} = aggregate, command), do: execute(aggregate, command, "PedidoYEventoOutboxSonInsertadosAtmicamenteEnPostgreSql")
+  def process_orquestacion_de_saga_con_gen_server_y_pattern_matching_en_elixir_phoenix(%__MODULE__{} = aggregate, command), do: execute(aggregate, command, "ProcessOrquestacionDeSagaConGenServerYPatternMatchingEnElixirPhoenixCompleted")
 
   defp execute(aggregate, command, type) do
     with :ok <- validate(aggregate, command) do

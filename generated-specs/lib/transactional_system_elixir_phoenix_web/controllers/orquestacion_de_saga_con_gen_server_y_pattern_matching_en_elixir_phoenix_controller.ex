@@ -4,6 +4,7 @@ defmodule TransactionalSystemElixirPhoenixWeb.OrquestacionDeSagaConGenServerYPat
   use Phoenix.Controller, formats: [:json]
 
   alias TransactionalSystemElixirPhoenix.Runtime.CommandService.DomainError
+  alias TransactionalSystemElixirPhoenix.Runtime.CommandService.UnknownCommandError
 
   @status %{"created" => :accepted, "replayed" => :ok, "in-progress" => :conflict}
 
@@ -29,6 +30,7 @@ defmodule TransactionalSystemElixirPhoenixWeb.OrquestacionDeSagaConGenServerYPat
           result = TransactionalSystemElixirPhoenix.Commands.handle(request)
           conn |> put_status(Map.get(@status, result.status, :ok)) |> json(result)
         rescue
+          e in UnknownCommandError -> conn |> put_status(:not_found) |> json(%{detail: e.message})
           e in DomainError -> conn |> put_status(:unprocessable_entity) |> json(%{detail: e.message})
         end
     end
