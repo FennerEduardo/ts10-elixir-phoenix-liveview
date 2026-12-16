@@ -48,7 +48,7 @@ The deployment pipeline, its probes and rolling updates rely on these:
 - Database changes must be backward compatible with the previous release (expand, then contract): both versions run side by side during a deployment.
 - Do not change Dockerfile, .dockerignore or deploy/** without human approval (agent firewall); the image must stay multi-stage and non-root.
 
-Full context and checklist: .ghe/deployment-context.md
+Full context and checklist: .ghk/state/deployment-context.md
 
 ## Planning the work
 

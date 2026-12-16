@@ -1,4 +1,5 @@
 {
+  "$schema": "https://unpkg.com/gherkin-ai@3.8/schemas/state/inventory.schema.json",
   "version": "2",
   "cliVersion": "3.8.0",
   "features": {
@@ -17,9 +18,9 @@
     {
       "filePath": ".dockerignore",
       "type": "test",
-      "checksum": "890a37596742bf17d4689223d7aab3089fd33fe960fe41e5c2e4b05e13e4c71f",
+      "checksum": "176a3e9ef35f20cea83a998ea1ea403bab02c909448585bcc5ba135ff8675a8c",
       "feature": "features/phoenix_saga_actor.feature",
-      "generatedAt": "2026-10-25T05:31:07.615Z"
+      "generatedAt": "2026-12-16T03:44:15.576Z"
     },
     {
       "filePath": ".env.example",
@@ -248,9 +249,9 @@
     {
       "filePath": "prompts/phoenix-saga-actor/brief.md",
       "type": "prompt",
-      "checksum": "1557d49245fba2aa7cbc5a39a73c45ddecbf286ccdd86b3ed7ddb02f9d47e51e",
+      "checksum": "0d63868bddc92f0289521c66dbb0319471334643b52d64a1450f657e8b30bf29",
       "feature": "features/phoenix_saga_actor.feature",
-      "generatedAt": "2026-12-11T01:42:40.652Z"
+      "generatedAt": "2026-12-16T03:44:15.576Z"
     },
     {
       "filePath": "seed.sql",
