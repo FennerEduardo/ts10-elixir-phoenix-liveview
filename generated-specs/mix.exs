@@ -26,6 +26,7 @@ defmodule TransactionalSystemElixirPhoenix.MixProject do
       {:jason, "~> 1.4"},
       {:bandit, "~> 1.5"},
       {:postgrex, "~> 0.19"},
+      {:decimal, "~> 2.0"},
       {:amqp, "~> 4.0"},
       {:opentelemetry_api, "~> 1.4"},
       {:opentelemetry, "~> 1.5"},

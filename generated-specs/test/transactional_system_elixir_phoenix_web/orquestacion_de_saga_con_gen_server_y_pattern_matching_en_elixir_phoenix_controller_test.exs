@@ -8,6 +8,11 @@ defmodule TransactionalSystemElixirPhoenixWeb.OrquestacionDeSagaConGenServerYPat
 
   @endpoint TransactionalSystemElixirPhoenixWeb.Endpoint
   @secret "unit-test-secret-with-at-least-32-chars"
+  @access Jason.decode!("{\"roles\":[],\"permissions\":[]}")
+  @body Jason.decode!("{}")
+  # A required field of the first command (422 without it), and whether it needs a role or permission (403).
+  @required nil
+  @guarded false
 
   defmodule FakeCommands do
     def handle(%{command: "does_not_exist"}), do: raise(TransactionalSystemElixirPhoenix.Runtime.CommandService.DomainError, "Unknown command")
@@ -31,23 +36,26 @@ defmodule TransactionalSystemElixirPhoenixWeb.OrquestacionDeSagaConGenServerYPat
 
   defp bearer(claims, secret \\ @secret), do: "Bearer " <> JwtTenant.sign(claims, secret)
 
-  defp post_json(headers, path) do
+  defp post_json(headers, path, body \\ Map.put(@body, "source", "api-test")) do
     Enum.reduce(headers, put_req_header(build_conn(), "content-type", "application/json"), fn {k, v}, conn -> put_req_header(conn, k, v) end)
-    |> post(path, Jason.encode!(%{source: "api-test"}))
+    |> post(path, Jason.encode!(body))
   end
+
+  defp token(claims \\ %{}), do: bearer(Map.merge(%{JwtTenant.tenant_claim() => "acme"}, Map.merge(@access, claims)))
 
   test "reports health" do
     assert json_response(get(build_conn(), "/health"), 200) == %{"status" => "ok"}
   end
 
   test "runs a command for the token tenant" do
-    conn = post_json([{"authorization", bearer(%{JwtTenant.tenant_claim() => "acme"})}, {"x-tenant-id", "someone-else"}], "/api/v1/orquestacion-de-saga-con-gen-server-y-pattern-matching-en-elixir-phoenix/agg-api/process_orquestacion_de_saga_con_gen_server_y_pattern_matching_en_elixir_phoenix")
+    conn = post_json([{"authorization", token()}, {"x-tenant-id", "someone-else"}], "/api/v1/orquestacion-de-saga-con-gen-server-y-pattern-matching-en-elixir-phoenix/agg-api/process_orquestacion_de_saga_con_gen_server_y_pattern_matching_en_elixir_phoenix")
     assert json_response(conn, 202)["status"] == "created"
-    assert_received {:handled, %{tenant_id: "acme", command: "process_orquestacion_de_saga_con_gen_server_y_pattern_matching_en_elixir_phoenix", payload: %{"source" => "api-test"}}}
+    expected = Map.put(@body, "source", "api-test")
+    assert_received {:handled, %{tenant_id: "acme", command: "process_orquestacion_de_saga_con_gen_server_y_pattern_matching_en_elixir_phoenix", payload: ^expected}}
   end
 
   test "returns 200 for an idempotent replay" do
-    conn = post_json([{"authorization", bearer(%{JwtTenant.tenant_claim() => "acme"})}, {"idempotency-key", "seen"}], "/api/v1/orquestacion-de-saga-con-gen-server-y-pattern-matching-en-elixir-phoenix/agg-api/process_orquestacion_de_saga_con_gen_server_y_pattern_matching_en_elixir_phoenix")
+    conn = post_json([{"authorization", token()}, {"idempotency-key", "seen"}], "/api/v1/orquestacion-de-saga-con-gen-server-y-pattern-matching-en-elixir-phoenix/agg-api/process_orquestacion_de_saga_con_gen_server_y_pattern_matching_en_elixir_phoenix")
     assert json_response(conn, 200)
   end
 
@@ -57,8 +65,21 @@ defmodule TransactionalSystemElixirPhoenixWeb.OrquestacionDeSagaConGenServerYPat
     end
   end
 
-  test "maps domain validation errors to 422" do
-    conn = post_json([{"authorization", bearer(%{JwtTenant.tenant_claim() => "acme"})}], "/api/v1/orquestacion-de-saga-con-gen-server-y-pattern-matching-en-elixir-phoenix/agg-api/does_not_exist")
-    assert json_response(conn, 422)
+  test "answers 404 for an unknown command" do
+    assert json_response(post_json([{"authorization", token()}], "/api/v1/orquestacion-de-saga-con-gen-server-y-pattern-matching-en-elixir-phoenix/agg-api/does_not_exist"), 404)
+  end
+
+  test "answers 422 with every field for a payload that breaks the contract" do
+    if @required do
+      conn = post_json([{"authorization", token()}], "/api/v1/orquestacion-de-saga-con-gen-server-y-pattern-matching-en-elixir-phoenix/agg-api/process_orquestacion_de_saga_con_gen_server_y_pattern_matching_en_elixir_phoenix", %{})
+      assert %{"field" => @required, "rule" => "required", "message" => @required <> " is required"} in json_response(conn, 422)["errors"]
+    end
+  end
+
+  test "answers 403 to a token without the contract's roles" do
+    if @guarded do
+      conn = post_json([{"authorization", bearer(%{JwtTenant.tenant_claim() => "acme"})}], "/api/v1/orquestacion-de-saga-con-gen-server-y-pattern-matching-en-elixir-phoenix/agg-api/process_orquestacion_de_saga_con_gen_server_y_pattern_matching_en_elixir_phoenix", @body)
+      assert json_response(conn, 403)
+    end
   end
 end

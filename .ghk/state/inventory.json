@@ -7,8 +7,8 @@
       "checksum": "e99d23a008d267df5fe2b24495ef9491c0b438c8594479fb42c5f0035070c6e9",
       "contracts": {
         "contracts/phoenix-saga-actor/ADR-OrquestacionDeSagaConGenServerYPatternMatchingEnElixirPhoenix.md": "af87b19944002f9e93f03c8b4e50e395771f68f04dcd4ff9d88a28d9fc6bcd70",
-        "contracts/phoenix-saga-actor/openapi.json": "a74486f633dd06ce4c5c99324714cd4f411f12a2fe9b646028ce0b8c21dd644e",
-        "openapi.json": "9b45e93b59ee1014482ee3785b574f9acffa14f7cc258ee8325b4048bf25c27d",
+        "contracts/phoenix-saga-actor/openapi.json": "87d036e6304650cf1083e3f1a9e6a652f37bd22fcfe3df84ef7f9bb99f04549e",
+        "openapi.json": "d0f0be5dd31db2974b5854d7b7fb3fd3b360cbdf4c9bda58827838010bac1a2e",
         "contracts/phoenix-saga-actor/asyncapi.json": "2a6e187968c07b9acc64cd131bb9acd2cd6e31af1006d485c9b48209884c44be",
         "asyncapi.json": "be14316271ee5152f52ca37d8d6bdef54065da6233f61eab0d5d1569b5321321"
       }
@@ -67,9 +67,9 @@
     {
       "filePath": "contracts/phoenix-saga-actor/openapi.json",
       "type": "openapi",
-      "checksum": "a74486f633dd06ce4c5c99324714cd4f411f12a2fe9b646028ce0b8c21dd644e",
+      "checksum": "87d036e6304650cf1083e3f1a9e6a652f37bd22fcfe3df84ef7f9bb99f04549e",
       "feature": "features/phoenix_saga_actor.feature",
-      "generatedAt": "2026-12-08T06:47:25.266Z"
+      "generatedAt": "2026-12-17T15:05:34.236Z"
     },
     {
       "filePath": "docker-compose.yml",
@@ -109,9 +109,9 @@
     {
       "filePath": "lib/transactional_system_elixir_phoenix_web/controllers/orquestacion_de_saga_con_gen_server_y_pattern_matching_en_elixir_phoenix_controller.ex",
       "type": "test",
-      "checksum": "21130ac3f894a939127e78f3cbb4ed72e6dbcd0d6f1d00897b71d9acebccf36a",
+      "checksum": "29ccae0109d4a860e95ebcd99ad56c2eadd30d8931689411d17750e9c699bd54",
       "feature": "features/phoenix_saga_actor.feature",
-      "generatedAt": "2026-12-11T01:42:40.652Z"
+      "generatedAt": "2026-12-17T15:05:34.236Z"
     },
     {
       "filePath": "lib/transactional_system_elixir_phoenix_web/endpoint.ex",
@@ -165,9 +165,9 @@
     {
       "filePath": "lib/transactional_system_elixir_phoenix/jwt_tenant.ex",
       "type": "test",
-      "checksum": "3cb6a9e00c00146d333f28207c745a5026a9c59074fd8d3fc2c9df0c3d183146",
+      "checksum": "688a116937bcc5feaddc39f380e3aee8ad9bbe18b32a71a8c6bebad9e581d4d7",
       "feature": "features/phoenix_saga_actor.feature",
-      "generatedAt": "2026-10-25T05:31:07.615Z"
+      "generatedAt": "2026-12-17T15:05:34.236Z"
     },
     {
       "filePath": "lib/transactional_system_elixir_phoenix/outbox_relay_worker.ex",
@@ -186,9 +186,16 @@
     {
       "filePath": "lib/transactional_system_elixir_phoenix/runtime/command_service.ex",
       "type": "test",
-      "checksum": "8aaef8a6a50ee2954e30cf8e5421c9c8d3a424dde5137c57dcb5aae598054d9b",
+      "checksum": "25160f1ad3ff138c652d6ebbfbbd9573067c071fc21433e7ba9e34916d89430e",
       "feature": "features/phoenix_saga_actor.feature",
-      "generatedAt": "2026-12-11T01:42:40.652Z"
+      "generatedAt": "2026-12-17T15:05:34.236Z"
+    },
+    {
+      "filePath": "lib/transactional_system_elixir_phoenix/runtime/contract.ex",
+      "type": "test",
+      "checksum": "58daeb2e0ff8a3b677d807ec4cca466f0f0fdbf6aa50127036d03efc0706bb5d",
+      "feature": "features/phoenix_saga_actor.feature",
+      "generatedAt": "2026-12-17T15:05:34.236Z"
     },
     {
       "filePath": "lib/transactional_system_elixir_phoenix/runtime/inbox_consumer.ex",
@@ -235,16 +242,16 @@
     {
       "filePath": "mix.exs",
       "type": "test",
-      "checksum": "165a3b04e2cb69157a3a2dcc91d5d79f5f5d4697a14f2402c0aef734a2b5b941",
+      "checksum": "9c2d5f0a07b393a5fe784f208a6b2151aa664baa35165b929df2153c51c56507",
       "feature": "features/phoenix_saga_actor.feature",
-      "generatedAt": "2026-12-01T23:27:50.235Z"
+      "generatedAt": "2026-12-17T15:05:34.236Z"
     },
     {
       "filePath": "openapi.json",
       "type": "openapi",
-      "checksum": "9b45e93b59ee1014482ee3785b574f9acffa14f7cc258ee8325b4048bf25c27d",
+      "checksum": "d0f0be5dd31db2974b5854d7b7fb3fd3b360cbdf4c9bda58827838010bac1a2e",
       "feature": "features/phoenix_saga_actor.feature",
-      "generatedAt": "2026-12-08T06:47:25.266Z"
+      "generatedAt": "2026-12-17T15:05:34.236Z"
     },
     {
       "filePath": "prompts/phoenix-saga-actor/brief.md",
@@ -284,16 +291,16 @@
     {
       "filePath": "test/transactional_system_elixir_phoenix_web/orquestacion_de_saga_con_gen_server_y_pattern_matching_en_elixir_phoenix_controller_test.exs",
       "type": "test",
-      "checksum": "70b604c24295e5179991f6a50a9a9e05dc7c58f9622d944411838f3320b1b658",
+      "checksum": "adaa356ee4d55e5735d695ea0c4e40721307d8dbd51013dd612e738cc7558a0b",
       "feature": "features/phoenix_saga_actor.feature",
-      "generatedAt": "2026-12-11T01:42:40.652Z"
+      "generatedAt": "2026-12-17T15:05:34.236Z"
     },
     {
       "filePath": "test/transactional_system_elixir_phoenix_web/orquestacion_de_saga_con_gen_server_y_pattern_matching_en_elixir_phoenix_http_integration_test.exs",
       "type": "test",
-      "checksum": "20828fe000e2d476d9ec935dc8c70debec95538abbc7ecd9aed789ea56f67cb4",
+      "checksum": "d30826f2b02da0ddf3aaf117db4883b6fba045f4b115ac4f96fbfc9bb5ee6dad",
       "feature": "features/phoenix_saga_actor.feature",
-      "generatedAt": "2026-10-25T05:31:07.615Z"
+      "generatedAt": "2026-12-17T15:05:34.236Z"
     },
     {
       "filePath": "test/transactional_system_elixir_phoenix_web/orquestacion_de_saga_con_gen_server_y_pattern_matching_en_elixir_phoenix_live_test.exs",
@@ -310,11 +317,18 @@
       "generatedAt": "2026-12-11T01:42:40.652Z"
     },
     {
+      "filePath": "test/transactional_system_elixir_phoenix/runtime/contract_test.exs",
+      "type": "test",
+      "checksum": "c7c3a934775a3a7ee1974236f9ac461900712674f34ec2d4fa3135bb8006d74a",
+      "feature": "features/phoenix_saga_actor.feature",
+      "generatedAt": "2026-12-17T15:05:34.236Z"
+    },
+    {
       "filePath": "test/transactional_system_elixir_phoenix/runtime/integration_test.exs",
       "type": "test",
-      "checksum": "23688b2273c41ba75562f4341d7ae2d03241299fe3d6f8ee77c48e179f7ef4fb",
+      "checksum": "237e27d156c5b8e93e49157164025425afc2d37b8c5cab017843ffd79ab74c60",
       "feature": "features/phoenix_saga_actor.feature",
-      "generatedAt": "2026-12-11T01:42:40.652Z"
+      "generatedAt": "2026-12-17T15:05:34.236Z"
     }
   ],
   "executions": []

@@ -58,26 +58,47 @@ defmodule TransactionalSystemElixirPhoenix.Runtime.CommandService do
     # 3.8.0 S-07: an Idempotency-Key replays only the same command on the same aggregate.
     key = if req[:idempotency_key] in [nil, ""], do: nil, else: "#{req.aggregate_type}|#{req.aggregate_id}|#{req.command}|#{req.idempotency_key}"
 
-    case claim(tx, s, req.tenant_id, key) do
+    case claim(tx, s, req, key) do
       {:replay, result} -> result
       :claimed -> apply_command(tx, s, req, key, traceparent)
     end
   end
 
-  defp claim(_tx, _s, _tenant, nil), do: :claimed
+  defp claim(_tx, _s, _req, nil), do: :claimed
 
-  defp claim(tx, s, tenant, key) do
+  defp claim(tx, s, req, key) do
+    tenant = req.tenant_id
+    # 3.8.0 PD-02: the body's fingerprint goes in a row of its own (<key>#body); the response keeps its shape.
+    body = body_fingerprint(req[:payload] || %{})
     %{num_rows: inserted} = Postgrex.query!(tx, "INSERT INTO #{s}.ghk_idempotency (tenant_id, key, status) VALUES ($1, $2, 'PROCESSING') ON CONFLICT DO NOTHING", [tenant, key])
 
     if inserted == 1 do
+      Postgrex.query!(tx, "INSERT INTO #{s}.ghk_idempotency (tenant_id, key, status) VALUES ($1, $2, $3)", [tenant, key <> "#body", body])
       :claimed
     else
-      case Postgrex.query!(tx, "SELECT status, response FROM #{s}.ghk_idempotency WHERE tenant_id = $1 AND key = $2", [tenant, key]).rows do
-        [["COMPLETED", response]] -> {:replay, response |> Jason.decode!(keys: :atoms) |> Map.put(:status, "replayed")}
+      seen = Postgrex.query!(tx, "SELECT status, response FROM #{s}.ghk_idempotency WHERE tenant_id = $1 AND key = $2", [tenant, key <> "#body"]).rows
+
+      case {seen, Postgrex.query!(tx, "SELECT status, response FROM #{s}.ghk_idempotency WHERE tenant_id = $1 AND key = $2", [tenant, key]).rows} do
+        {[[seen_body, _]], _} when seen_body != body -> {:replay, %{status: "key-reused", aggregate_id: req.aggregate_id, event_type: nil, version: nil}}
+        {_, [["COMPLETED", response]]} -> {:replay, response |> Jason.decode!(keys: :atoms) |> Map.put(:status, "replayed")}
         _ -> {:replay, %{status: "in-progress", aggregate_id: nil, event_type: nil, version: nil}}
       end
     end
   end
+
+  @doc """
+  3.8.0 PD-02: the fingerprint of a command's body (keys sorted), kept with its Idempotency-Key. The same key with
+  another body is refused (key-reused, 422) instead of answering the first request's result.
+  """
+  def body_fingerprint(payload) do
+    :crypto.hash(:sha256, payload |> canonical() |> Jason.encode!()) |> Base.encode16(case: :lower) |> binary_part(0, 32)
+  end
+
+  defp canonical(%{} = map) when not is_struct(map),
+    do: map |> Enum.map(fn {k, v} -> {to_string(k), canonical(v)} end) |> Enum.sort() |> Jason.OrderedObject.new()
+
+  defp canonical(list) when is_list(list), do: Enum.map(list, &canonical/1)
+  defp canonical(other), do: other
 
   defp apply_command(tx, s, req, key, traceparent) do
     {module, commands} = Map.fetch!(@aggregates, req.aggregate_type)

@@ -86,6 +86,14 @@ defmodule TransactionalSystemElixirPhoenix.Runtime.IntegrationTest do
     assert count(conn, schema, "ghk_idempotency", "key = $1", ["k-fail"]) == 0
   end
 
+  test "IT2b refuses the same idempotency key with another body instead of replaying it (PD-02)", %{conn: conn, schema: schema} do
+    send = fn body -> CommandService.handle(conn, schema, request("t1", "agg-r", %{payload: %{"ghk_probe" => body}, idempotency_key: "key-r"})) end
+    send.("first body")
+    assert send.("first body").status == "replayed"
+    assert send.("another body").status == "key-reused"
+    assert count(conn, schema, "ghk_outbox", "aggregate_id = $1", ["agg-r"]) == 1
+  end
+
   test "IT2 five concurrent requests with one idempotency key produce one effect and identical responses", %{conn: conn, schema: schema} do
     results =
       1..5
