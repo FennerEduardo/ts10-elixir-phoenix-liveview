@@ -1,21 +1,36 @@
 name: transactional-system-elixir-phoenix
 
 services:
-  # Host Environment SDK Isolation Sandbox
+  # The service, built from its Dockerfile. The default secrets are for this machine only: set yours in .env.
   app:
-    image: elixir:1.18
+    build: .
     container_name: transactional-system-elixir-phoenix-app
+    environment:
+      - DATABASE_URL=postgresql://${POSTGRES_USER:-dev_user}:${POSTGRES_PASSWORD:-dev_password}@postgresql:5432/${POSTGRES_DB:-transactional-system-elixir-phoenix_db}
+      - JWT_SECRET=${JWT_SECRET:-local-development-only-secret-32-chars}
+      - SECRET_KEY_BASE=${SECRET_KEY_BASE:-local-development-only-local-development-only-local-development-only-local-development-only-}
+    ports:
+      - "4000:4000"
+    depends_on:
+      postgresql:
+        condition: service_healthy
+
+  # The toolchain of the stack, for builds and tests without installing it: docker compose run --rm sdk <command>
+  sdk:
+    image: elixir:1.18
+    profiles: ["tools"]
     volumes:
       - .:/app
     working_dir: /app
     environment:
       - MIX_ENV=dev
       - PORT=4000
-      - DATABASE_URL=${DATABASE_URL:-postgresql://dev_user:dev_password@postgresql:5432/transactional-system-elixir-phoenix_db}
-    ports:
-      - "4000:4000"
+      - DATABASE_URL=postgresql://${POSTGRES_USER:-dev_user}:${POSTGRES_PASSWORD:-dev_password}@postgresql:5432/${POSTGRES_DB:-transactional-system-elixir-phoenix_db}
+      - JWT_SECRET=${JWT_SECRET:-local-development-only-secret-32-chars}
+      - SECRET_KEY_BASE=${SECRET_KEY_BASE:-local-development-only-local-development-only-local-development-only-local-development-only-}
     depends_on:
-      - postgresql
+      postgresql:
+        condition: service_healthy
 
   # Database Service (postgresql)
   postgresql:
@@ -26,6 +41,12 @@ services:
       POSTGRES_DB: ${POSTGRES_DB:-transactional-system-elixir-phoenix_db}
       POSTGRES_USER: ${POSTGRES_USER:-dev_user}
       POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-dev_password}
+    healthcheck:
+      # Over TCP: while a new volume is initialised the server answers on its socket only.
+      test: ["CMD-SHELL", "pg_isready -h 127.0.0.1 -U $$POSTGRES_USER -d $$POSTGRES_DB"]
+      interval: 3s
+      timeout: 3s
+      retries: 40
     ports:
       - "5432:5432"
     volumes:

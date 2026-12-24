@@ -1,7 +1,5 @@
 # Orquestación de Saga con GenServer y Pattern Matching en Elixir Phoenix
 
-The developer reads Spanish: write explanations and code comments in Spanish; keep the names the specification uses.
-
 ## Goal
 
 Make the scenarios of `features/phoenix_saga_actor.feature` pass in this elixir/phoenix project. The feature file is the contract: reviewers and `ghk converge` measure the code against it, so behaviour it does not describe is out of scope, and a scenario that only passes with a placeholder does not count.

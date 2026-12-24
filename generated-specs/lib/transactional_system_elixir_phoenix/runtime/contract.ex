@@ -24,7 +24,7 @@ defmodule TransactionalSystemElixirPhoenix.Runtime.Contract do
 
   @contracts Jason.decode!("{\"OrquestacionDeSagaConGenServerYPatternMatchingEnElixirPhoenix\":{\"fields\":[],\"commands\":{\"process_orquestacion_de_saga_con_gen_server_y_pattern_matching_en_elixir_phoenix\":{\"fields\":[],\"roles\":[],\"permissions\":[],\"deletes\":false}},\"list\":{\"roles\":[],\"permissions\":[],\"public\":false},\"get\":{\"roles\":[],\"permissions\":[],\"public\":false},\"grants\":{},\"owner\":null,\"queries\":{},\"schedules\":[]}}")
   @scales Jason.decode!("{\"BIF\":0,\"CLP\":0,\"DJF\":0,\"GNF\":0,\"ISK\":0,\"JPY\":0,\"KMF\":0,\"KRW\":0,\"PYG\":0,\"RWF\":0,\"UGX\":0,\"UYI\":0,\"VND\":0,\"VUV\":0,\"XAF\":0,\"XOF\":0,\"XPF\":0,\"BHD\":3,\"IQD\":3,\"JOD\":3,\"KWD\":3,\"LYD\":3,\"OMR\":3,\"TND\":3,\"CLF\":4,\"UYW\":4}")
-  @currency_fields ["currency","moneda","currency_code"]
+  @currency_fields ["currency","moneda","divisa","currency_code","currencyCode","Currency","Moneda","Divisa","CurrencyCode"]
 
   @doc "Every aggregate type of the service, by name."
   def contracts, do: @contracts
@@ -140,6 +140,7 @@ defmodule TransactionalSystemElixirPhoenix.Runtime.Contract do
   defp broken?("money", _param, v, payload),
     do: not (is_binary(v) and Regex.match?(money_re(), v) and decimals(v) <= scale_of(payload))
 
+  defp broken?("unsigned", _param, v, _payload), do: (is_binary(v) or is_number(v)) and v |> to_string() |> String.trim() |> String.starts_with?("-")
   defp broken?("currency", _param, v, _payload), do: not (is_binary(v) and Regex.match?(currency_re(), v))
   defp broken?(_kind, _param, _v, _payload), do: false
 
@@ -155,6 +156,7 @@ defmodule TransactionalSystemElixirPhoenix.Runtime.Contract do
   defp message("min", param, _payload), do: "must be at least #{param}"
   defp message("enum", param, _payload), do: "must be one of #{param}"
   defp message("money", _param, payload), do: ~s(must be an amount as text with at most #{scale_of(payload)} decimals, e.g. "1250.00")
+  defp message("unsigned", _param, _payload), do: "must not be negative"
   defp message("currency", _param, _payload), do: ~s(must be an ISO 4217 currency code, e.g. "COP")
 
   @doc "Every field of the payload that breaks a rule of the operation (empty when it is valid): maps with field, rule and message."

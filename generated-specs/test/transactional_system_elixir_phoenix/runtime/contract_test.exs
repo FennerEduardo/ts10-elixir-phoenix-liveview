@@ -8,7 +8,7 @@ defmodule TransactionalSystemElixirPhoenix.Runtime.ContractTest do
 
   @op %{
     "fields" => [
-      %{"name" => "amount", "rules" => ["required", "money"]},
+      %{"name" => "amount", "rules" => ["required", "money", "unsigned"]},
       %{"name" => "currency", "rules" => ["required", "currency"]},
       %{"name" => "email", "rules" => ["email"]},
       %{"name" => "id", "rules" => ["uuid"]},
@@ -31,6 +31,7 @@ defmodule TransactionalSystemElixirPhoenix.Runtime.ContractTest do
     assert rules_of(%{"currency" => "usd", "email" => "x", "id" => "1", "count" => 0, "kind" => "c", "on" => "2026-02-30"}) ==
              ["amount:required", "count:min", "currency:currency", "email:email", "id:uuid", "kind:enum", "on:date"]
 
+    assert rules_of(%{"amount" => "-5.00", "currency" => "USD"}) == ["amount:unsigned"]
     assert rules_of(%{"amount" => "10.5", "currency" => "JPY", "count" => 2.5}) == ["amount:money", "count:integer"]
     assert rules_of(%{"amount" => 10, "currency" => "USD", "count" => true}) == ["amount:money", "count:integer", "count:min"]
     assert [%{"message" => "amount is required"} | _] = Contract.field_errors(@op, %{"currency" => "USD"})
